@@ -1,0 +1,24 @@
+# Local inputs, reports, credentials and keys
+*.csv
+!examples/inventory.csv
+*.json
+*.jsonl
+*.html
+*.pem
+*.p12
+*.pfx
+*.key
+*.crt
+*.cer
+*.der
+*.log
+.env*
+secrets/
+data/
+out/
+reports/
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
