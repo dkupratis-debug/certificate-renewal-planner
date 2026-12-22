@@ -1,8 +1,17 @@
 # Certificate Renewal Planner
 
+[![CI](https://github.com/dkupratis-debug/certificate-renewal-planner/actions/workflows/test.yml/badge.svg)](https://github.com/dkupratis-debug/certificate-renewal-planner/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **Which renewals need attention today, and who still needs an owner?** This offline tool turns a CSV of expiration dates, lead times and ownership flags into a prioritized worklist. It never connects to a host, opens a certificate, reads a private key or performs a renewal.
 
 [Sample inventory](examples/inventory.csv) · [Decision logic](planner.py) · [Report renderer](report.py) · [Regression tests](test_planner.py) · [Data handling](SECURITY.md)
+
+## Demo
+
+![Terminal recording of planner.py reading examples/inventory.csv at 2026-12-13T12:00:00Z and printing the prioritized renewal worklist](assets/demo.gif)
+
+This recording runs `python planner.py examples/inventory.csv --as-of 2026-12-13T12:00:00Z` against the fictional sample inventory. The planner prints one expired record, two renew-now records, one upcoming window, one later window, and two missing owners, then reports exit code 1 because items need review.
 
 ## Try it locally
 
